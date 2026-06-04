@@ -1,0 +1,1529 @@
+<!-- หน้าหลัก - ระบบติดตามงานสาธารณสุข (Nature Theme) -->
+<!DOCTYPE html>
+
+<html lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ระบบตรวจสอบความโปร่งใสสาธารณสุข - Public Health Accountability</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f2fbfe",
+                    "on-secondary-fixed": "#00201e",
+                    "error": "#ba1a1a",
+                    "on-surface": "#141d1f",
+                    "secondary-container": "#a9ece5",
+                    "secondary-fixed-dim": "#90d3cb",
+                    "error-container": "#ffdad6",
+                    "surface": "#f2fbfe",
+                    "inverse-on-surface": "#e9f2f5",
+                    "tertiary-fixed-dim": "#95d4b3",
+                    "tertiary": "#14553b",
+                    "surface-variant": "#dbe4e7",
+                    "primary-container": "#006d77",
+                    "primary-fixed-dim": "#82d3de",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#306d52",
+                    "background": "#f2fbfe",
+                    "on-secondary-container": "#286d67",
+                    "on-secondary": "#ffffff",
+                    "surface-dim": "#d2dcde",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#82d3de",
+                    "on-error": "#ffffff",
+                    "on-background": "#141d1f",
+                    "primary-fixed": "#9ff0fb",
+                    "outline": "#6f797a",
+                    "surface-container-low": "#ecf5f8",
+                    "surface-container-high": "#e1eaed",
+                    "primary": "#00535b",
+                    "tertiary-fixed": "#b1f0ce",
+                    "surface-tint": "#006972",
+                    "on-primary-fixed": "#001f23",
+                    "on-tertiary-fixed-variant": "#0e5138",
+                    "on-primary-container": "#9becf7",
+                    "surface-container-highest": "#dbe4e7",
+                    "on-secondary-fixed-variant": "#00504b",
+                    "on-tertiary-container": "#adecca",
+                    "surface-container": "#e6eff2",
+                    "on-error-container": "#93000a",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#002114",
+                    "on-surface-variant": "#3e494a",
+                    "outline-variant": "#bec8ca",
+                    "on-primary-fixed-variant": "#004f56",
+                    "secondary": "#236863",
+                    "inverse-surface": "#293234",
+                    "secondary-fixed": "#acefe7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "sm": "12px",
+                    "margin-mobile": "16px",
+                    "xs": "4px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "xl": "80px",
+                    "lg": "48px",
+                    "container-max": "1200px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Public Sans"],
+                    "display-lg": ["Public Sans"],
+                    "body-md": ["Atkinson Hyperlegible Next"],
+                    "label-md": ["Public Sans"],
+                    "body-lg": ["Atkinson Hyperlegible Next"],
+                    "headline-md": ["Public Sans"],
+                    "headline-lg-mobile": ["Public Sans"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Atkinson Hyperlegible Next', sans-serif; }
+        h1, h2, h3, h4, .font-headline { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-elevation-1 { border: 1px solid #bec8ca; background: #ffffff; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-on-surface-variant fixed top-0 w-full z-50 h-16 flex items-center shadow-none">
+<div class="flex justify-between items-center w-full px-6 max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-bold text-primary">Public Health Accountability</span>
+</div>
+<nav class="hidden md:flex items-center gap-8 h-16">
+<a class="text-primary border-b-2 border-primary pb-1 font-bold h-full flex items-center text-label-md font-label-md" href="#">Dashboard</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200 text-label-md font-label-md" href="#">Planning</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200 text-label-md font-label-md" href="#">Archive</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200 text-label-md font-label-md" href="#">Staff Portal</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant cursor-pointer active:opacity-70" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant cursor-pointer active:opacity-70" data-icon="account_circle">account_circle</button>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 md:pb-12 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Welcome Section -->
+<section class="mb-lg">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-2">หน้าแดชบอร์ดสาธารณะ</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">ข้อมูลสรุปความโปร่งใสและการดำเนินงานด้านสาธารณสุขเพื่อประชาชน</p>
+</section>
+<!-- Bento Grid: Stats and Featured -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-lg">
+<!-- Stats Gauge 1 -->
+<div class="md:col-span-3 tonal-elevation-1 rounded-xl p-6 flex flex-col items-center justify-center text-center bg-surface-container-lowest">
+<div class="relative w-32 h-32 mb-4">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-highest" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="91.1" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="font-headline-md text-headline-md text-primary">75%</span>
+</div>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface-variant">งานที่วางแผนเสร็จสิ้น</h3>
+<p class="text-sm text-secondary">ไตรมาสที่ 3/2567</p>
+</div>
+<!-- Stats Gauge 2 -->
+<div class="md:col-span-3 tonal-elevation-1 rounded-xl p-6 flex flex-col items-center justify-center text-center bg-surface-container-lowest">
+<div class="relative w-32 h-32 mb-4">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-highest" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="36.4" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="font-headline-md text-headline-md text-primary">90%</span>
+</div>
+</div>
+<h3 class="font-label-md text-label-md text-on-surface-variant">ความพึงพอใจประชาชน</h3>
+<p class="text-sm text-secondary">ผลสำรวจรายเดือน</p>
+</div>
+<!-- Upcoming Highlights Hero Card -->
+<div class="md:col-span-6 tonal-elevation-1 rounded-xl overflow-hidden flex flex-col md:flex-row bg-surface-container-lowest">
+<div class="md:w-1/2 relative h-48 md:h-auto">
+<img alt="Public health team outreach" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKFqXtaOEue_Q8hFARA30CQCGMgsCBfGc2wpC_czGTGOvr9bAM--5UpavyAXU8RNyhAwt7oQ3X49i2unLG7sIHBvM-jBiyVLYfjDgx54tO1CHGT65awC45krAPoZy76CjoOJV6fPKkU02IKBmiD2WXgy1TcUvj4SpdYH6dbf9XBndgjxHdsyA3_Wr_XsbebBUQWA3ENFdp0vHKx5VOLDgMi-v8u4gsqwstz7_4Wb3QXaCMhkGJ4SWiQUbs1-R8-YTeilF7jwpYXw"/>
+</div>
+<div class="md:w-1/2 p-6 flex flex-col justify-center">
+<span class="inline-block bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[12px] font-semibold mb-4 w-fit">Upcoming Highlight</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">โครงการตรวจสุขภาพเคลื่อนที่</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">เปิดให้บริการในเขตเทศบาลอาทิตย์หน้า เริ่ม 15 ต.ค. นี้</p>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md text-label-md w-fit hover:opacity-90 transition-opacity">ดูรายละเอียด</button>
+</div>
+</div>
+</div>
+<!-- Search & Filter Bar -->
+<section class="mb-lg space-y-4">
+<div class="flex flex-col md:flex-row gap-4">
+<div class="flex-grow relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-12 pr-4 py-3 rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-white font-body-md text-body-md" placeholder="ค้นหาชื่อโครงการหรือสถานที่..." type="text"/>
+</div>
+<div class="flex gap-4">
+<select class="px-4 py-3 rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-white font-label-md text-label-md">
+<option>ทุกหมวดหมู่</option>
+<option>สุขาภิบาล</option>
+<option>วัคซีนและภูมิคุ้มกัน</option>
+<option>สิ่งแวดล้อม</option>
+</select>
+<button class="flex items-center gap-2 px-6 py-3 border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+                    กรองข้อมูล
+                </button>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-1 rounded-full bg-primary-container text-white font-label-md text-[13px]">ทั้งหมด</button>
+<button class="px-4 py-1 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-[13px] hover:bg-surface-container-low">กำลังดำเนินการ</button>
+<button class="px-4 py-1 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-[13px] hover:bg-surface-container-low">แผนงาน</button>
+<button class="px-4 py-1 rounded-full border border-outline-variant text-on-surface-variant font-label-md text-[13px] hover:bg-surface-container-low">เสร็จสิ้น</button>
+<button class="ml-auto text-primary font-label-md text-[13px] hover:underline">ล้างการกรองทั้งหมด</button>
+</div>
+</section>
+<!-- Work Detail Cards Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="tonal-elevation-1 rounded-xl overflow-hidden flex flex-col group bg-surface-container-lowest">
+<div class="p-4 flex justify-between items-start border-b border-outline-variant">
+<span class="bg-[#FFF8E1] text-[#A67C00] px-3 py-1 rounded text-[12px] font-semibold">Planning</span>
+<span class="text-on-surface-variant text-[12px]">ID: PH-2024-089</span>
+</div>
+<div class="aspect-square relative overflow-hidden bg-surface-container">
+<div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 bg-black/40 transition-opacity z-10">
+<button class="bg-white text-on-surface px-4 py-2 rounded-full font-label-md text-label-md">ดูภาพก่อนดำเนินการ</button>
+</div>
+<img alt="Clinical Lab" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaoS9GO8UXu3R7SN6DqH3--ZnZZ3rS20E6wlZghMwVPcS_YCO6BSpJ-UyPxieSdAVJkRxnATnxplpY702d0Iomcb89BH6JK227aezHab3SWOUeDgyrdCuRhCeNui0KI_mn-cQrmFau42H6xEFxFiK6mNlcw9Ol896Isey_NsDYFRJe9wI8UbMssfjdO376L6JTdKITpn80VDLGze-9vvodWtOY-G-RTU6EIHd1EQxHJ98Dn4OW82xwxlXP6M5ciHV-dQaM3m-CRA"/>
+</div>
+<div class="p-6 flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">ปรับปรุงระบบกรองน้ำชุมชน</h3>
+<div class="space-y-2 mb-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="text-label-md font-label-md">เขตบางซื่อ, กรุงเทพฯ</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span class="text-label-md font-label-md">เริ่ม 20 พ.ย. 2567</span>
+</div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low border-t border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary text-[12px] font-bold">สธ.</div>
+<span class="text-[12px] font-semibold text-on-surface-variant">นพ. ธนพล วิเศษ</span>
+</div>
+<button class="text-primary material-symbols-outlined" data-icon="visibility">visibility</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="tonal-elevation-1 rounded-xl overflow-hidden flex flex-col group bg-surface-container-lowest">
+<div class="p-4 flex justify-between items-start border-b border-outline-variant">
+<span class="bg-[#E8F5E9] text-[#2E7D32] px-3 py-1 rounded text-[12px] font-semibold">Completed</span>
+<span class="text-on-surface-variant text-[12px]">ID: PH-2024-072</span>
+</div>
+<div class="aspect-square relative overflow-hidden bg-surface-container">
+<img alt="Fresh Market" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7suP0rdXFZecLDqCSXgr38_H1C_O8v46zPnRg8iCkWvXkG3Z0UCjDCNPBTiWtPOGfqlp1ibCXfLNGhzQRdrc3zzRvUaGKuC7_30odU4wNdZV8WJmWDECGHrwuRT1crCqOvuW45mNCiKEtD0cNqS40jRCH2MP1dA_cjf-5Yttj_-Fej2uRNWonQIMf0GNHG3sDqZQ5RoHpa-RVepV4mMtC6jCSZxzqV55sH6mBOgOK4d7PzoKrXUJ7Qmv0AhwrcPyF8B0_2j1DGg"/>
+</div>
+<div class="p-6 flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">พ่นหมอกควันกำจัดยุงลาย</h3>
+<div class="space-y-2 mb-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="text-label-md font-label-md">หมู่บ้านสุขสันต์, นนทบุรี</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span class="text-label-md font-label-md">เสร็จสิ้นเมื่อ 05 ต.ค. 2567</span>
+</div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low border-t border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container text-[12px] font-bold">ทต.</div>
+<span class="text-[12px] font-semibold text-on-surface-variant">กองสาธารณสุขท้องถิ่น</span>
+</div>
+<button class="text-primary material-symbols-outlined" data-icon="visibility">visibility</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="tonal-elevation-1 rounded-xl overflow-hidden flex flex-col group bg-surface-container-lowest">
+<div class="p-4 flex justify-between items-start border-b border-outline-variant">
+<span class="bg-[#E3F2FD] text-[#1565C0] px-3 py-1 rounded text-[12px] font-semibold">Active</span>
+<span class="text-on-surface-variant text-[12px]">ID: PH-2024-105</span>
+</div>
+<div class="aspect-square relative overflow-hidden bg-surface-container">
+<img alt="Hospital Lab" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfnhixaoOXH7DXGAAQAAvnMhaAcChCJZoWavlupIRKeun6mpTif-SYFzM8jtFJEMdpfg6ef7xs8ERSqjMZVxT74ThqZFPiFVdlemcdAWc0rYBIAV6jZvzwvMb1W7lAXMBl8gF1q2rFTugcioH456mXWW_Ese-KsVEehVmB1YG9zQ4AI5tcUhg7O645jqyL7NW9FgKPmNudOoJ2U6Hz_uS2FRSQepzEe6ZIrDZQ1OJ5B8IReoLISw7Xy5jNidm7CPlOVpd-8WAmOw"/>
+</div>
+<div class="p-6 flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">ตรวจสารปนเปื้อนในตลาดสด</h3>
+<div class="space-y-2 mb-4">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="text-label-md font-label-md">ตลาดกลางเมือง, ปทุมธานี</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">pending</span>
+<span class="text-label-md font-label-md">ความคืบหน้า 60%</span>
+</div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low border-t border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary text-[12px] font-bold">สธ.</div>
+<span class="text-[12px] font-semibold text-on-surface-variant">ดร. มานะ ใจดี</span>
+</div>
+<button class="text-primary material-symbols-outlined" data-icon="visibility">visibility</button>
+</div>
+</div>
+</section>
+<!-- Pagination / Load More -->
+<div class="mt-lg flex justify-center">
+<button class="px-8 py-3 border border-primary text-primary rounded-lg font-label-md text-label-md hover:bg-primary-container hover:text-white transition-colors">
+            แสดงโครงการเพิ่มเติม
+        </button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-lg px-6 flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto bg-surface-container-highest border-t border-outline-variant">
+<div class="flex flex-col gap-2 mb-6 md:mb-0">
+<span class="text-label-md font-bold text-on-surface">Public Health Department</span>
+<p class="text-[12px] text-on-secondary-fixed-variant">© 2024 Public Health Department. All rights reserved. Official Government System.</p>
+</div>
+<div class="flex gap-6">
+<a class="text-on-secondary-fixed-variant hover:text-primary transition-colors text-[12px] font-semibold" href="#">Contact Us</a>
+<a class="text-on-secondary-fixed-variant hover:text-primary transition-colors text-[12px] font-semibold" href="#">Privacy Policy</a>
+<a class="text-on-secondary-fixed-variant hover:text-primary transition-colors text-[12px] font-semibold" href="#">Accessibility</a>
+<a class="text-on-secondary-fixed-variant hover:text-primary transition-colors text-[12px] font-semibold" href="#">Data Portal</a>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 border-t border-outline-variant bg-surface shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center bg-primary-container text-white rounded-full px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:bg-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+<span class="text-[10px] font-bold">Plan</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:bg-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+<span class="text-[10px] font-bold">Archive</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:bg-surface-variant" href="#">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+<span class="text-[10px] font-bold">Staff</span>
+</a>
+</nav>
+<script>
+    const searchInput = document.querySelector('input[type="text"]');
+    searchInput.addEventListener('focus', () => {
+        searchInput.parentElement.classList.add('ring-2', 'ring-primary/20');
+        searchInput.parentElement.classList.add('transition-all');
+    });
+    searchInput.addEventListener('blur', () => {
+        searchInput.parentElement.classList.remove('ring-2', 'ring-primary/20');
+    });
+</script>
+</body></html>
+
+<!-- ผลการปฏิบัติงานย้อนหลัง - ระบบติดตามงานสาธารณสุข (Nature Theme) -->
+<!DOCTYPE html>
+
+<html class="light" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>คลังผลการดำเนินงาน - Public Health Accountability</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .before-after-slider:hover .slider-divider {
+            background-color: #006d77;
+        }
+        .tap-highlight-transparent {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f2fbfe",
+                        "on-secondary-fixed": "#00201e",
+                        "error": "#ba1a1a",
+                        "on-surface": "#141d1f",
+                        "secondary-container": "#a9ece5",
+                        "secondary-fixed-dim": "#90d3cb",
+                        "error-container": "#ffdad6",
+                        "surface": "#f2fbfe",
+                        "inverse-on-surface": "#e9f2f5",
+                        "tertiary-fixed-dim": "#95d4b3",
+                        "tertiary": "#14553b",
+                        "surface-variant": "#dbe4e7",
+                        "primary-container": "#006d77",
+                        "primary-fixed-dim": "#82d3de",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#306d52",
+                        "background": "#f2fbfe",
+                        "on-secondary-container": "#286d67",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#d2dcde",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#82d3de",
+                        "on-error": "#ffffff",
+                        "on-background": "#141d1f",
+                        "primary-fixed": "#9ff0fb",
+                        "outline": "#6f797a",
+                        "surface-container-low": "#ecf5f8",
+                        "surface-container-high": "#e1eaed",
+                        "primary": "#00535b",
+                        "tertiary-fixed": "#b1f0ce",
+                        "surface-tint": "#006972",
+                        "on-primary-fixed": "#001f23",
+                        "on-tertiary-fixed-variant": "#0e5138",
+                        "on-primary-container": "#9becf7",
+                        "surface-container-highest": "#dbe4e7",
+                        "on-secondary-fixed-variant": "#00504b",
+                        "on-tertiary-container": "#adecca",
+                        "surface-container": "#e6eff2",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#002114",
+                        "on-surface-variant": "#3e494a",
+                        "outline-variant": "#bec8ca",
+                        "on-primary-fixed-variant": "#004f56",
+                        "secondary": "#236863",
+                        "inverse-surface": "#293234",
+                        "secondary-fixed": "#acefe7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "sm": "12px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "md": "24px",
+                        "gutter": "24px",
+                        "xl": "80px",
+                        "lg": "48px",
+                        "stack-lg": "32px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Public Sans"],
+                        "display-lg": ["Public Sans"],
+                        "body-md": ["Atkinson Hyperlegible Next"],
+                        "label-md": ["Public Sans"],
+                        "body-lg": ["Atkinson Hyperlegible Next"],
+                        "headline-md": ["Public Sans"],
+                        "headline-lg-mobile": ["Public Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface border-b border-outline-variant docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-gutter max-w-container-max mx-auto h-16">
+<div class="flex items-center gap-8">
+<h1 class="text-headline-md font-bold text-primary cursor-pointer">Public Health Accountability</h1>
+<nav class="hidden md:flex items-center gap-6 h-full mt-1">
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-70" href="#">Dashboard</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-70" href="#">Planning</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-bold transition-colors duration-200 cursor-pointer active:opacity-70" href="#">Archive</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-70" href="#">Staff Portal</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-label-md w-48 text-on-surface" placeholder="ค้นหาบันทึกงาน..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer active:opacity-70">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer active:opacity-70">account_circle</button>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-gutter py-stack-lg min-h-screen">
+<!-- Header Section -->
+<div class="mb-stack-lg">
+<h2 class="text-headline-lg font-headline-lg text-primary mb-2">คลังผลการดำเนินงาน (Archive)</h2>
+<p class="text-body-lg text-on-surface-variant">รวบรวมบันทึกภารกิจด้านสาธารณสุขที่ดำเนินการเสร็จสิ้น เพื่อความโปร่งใสและการติดตามผล</p>
+</div>
+<!-- Filter Bar -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 mb-stack-lg flex flex-wrap gap-gutter items-end">
+<div class="flex-1 min-w-[240px]">
+<label class="block text-label-md font-label-md text-on-surface-variant mb-2">ประเภทกิจกรรม</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded px-4 py-2.5 focus:ring-2 focus:ring-primary outline-none text-on-surface">
+<option>ทั้งหมด</option>
+<option>การควบคุมโรค</option>
+<option>สุขาภิบาลอาหาร</option>
+<option>การจัดการน้ำเสีย</option>
+<option>พ่นหมอกควันกำจัดยุง</option>
+</select>
+</div>
+<div class="flex-1 min-w-[240px]">
+<label class="block text-label-md font-label-md text-on-surface-variant mb-2">ช่วงเวลาดำเนินการ</label>
+<div class="flex gap-2">
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded px-4 py-2 focus:ring-2 focus:ring-primary outline-none text-on-surface" type="date"/>
+</div>
+</div>
+<div class="flex-1 min-w-[240px]">
+<label class="block text-label-md font-label-md text-on-surface-variant mb-2">สถานะความเรียบร้อย</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded px-4 py-2.5 focus:ring-2 focus:ring-primary outline-none text-on-surface">
+<option>ทั้งหมด</option>
+<option>เสร็จสมบูรณ์ 100%</option>
+<option>อยู่ระหว่างการติดตามผล</option>
+</select>
+</div>
+<button class="bg-primary text-on-primary px-8 py-2.5 rounded font-bold hover:opacity-90 transition-all cursor-pointer">
+            กรองข้อมูล
+        </button>
+<button class="text-primary font-bold px-4 py-2.5 hover:bg-surface-container-high rounded transition-all cursor-pointer flex items-center gap-1">
+<span class="material-symbols-outlined text-[20px]">refresh</span> ล้างการตั้งค่า
+        </button>
+</div>
+<!-- Work Results Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-shadow group">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant text-[12px] px-3 py-1 rounded-full font-bold">ดำเนินการเสร็จสิ้น</span>
+<span class="text-label-md text-on-surface-variant">12 ก.พ. 2567</span>
+</div>
+<!-- Before/After Slider Interaction Container -->
+<div class="relative cursor-pointer aspect-square bg-surface-container-highest overflow-hidden" id="slider-1">
+<img alt="Before" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvMnxKgJjglOi5LWECukBzTcMh2HinxnH465jGwndM520V2RffS29izETxNNJRUWC0YlR-vJV8mu0gN_yU1ZMJ2jPRJBqKDakn_vHMPVIBcFfpWYyC1Y_AQpjd8E6OQcF8Qk9oSO2OIugf6TM6qVIeln5H-fUdUNfqL4Oh5SYHrjwYQqxzC4dIeklGNfXA7GEyvyaAWvnvOA7A0fIBFYpYtoK0noCjspJT6deu_ik-a9sX5bRdIfTOBMBSJsdNtJLAN44yUjciUQ"/>
+<div class="absolute inset-0 w-[50%] overflow-hidden border-r border-white/50" id="clip-1">
+<img alt="After" class="absolute inset-0 w-[200%] h-full object-cover grayscale-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBihXrmrBD-m1FHB4Z7VAlj3NzG58py_Bqa08cImcYyiwo0rWv55q3GR_mieP_f62wC0oXnBNCohklVDDxEtCQ-oykKJj6Vl147-wwlYtRMfWQpAIkd53UN1aMzdnPMkpmRVRIOicsAFkthkCaGYNAfEJYcCaQ7_1FucztMBfaXrV9hHAps6AJZvP_lF5rjmXkgeIz-xRSTY1ZZicu8y5jW7b_XbLVJ-_QgNxvq13DORWaHahVRtNzfwqihMY4sK-iYIxd5vEvTfQ" style="max-width: none;"/>
+</div>
+<!-- Labels -->
+<div class="absolute bottom-4 left-4 bg-black/60 text-white text-[10px] px-2 py-1 rounded uppercase font-bold z-10">ก่อน</div>
+<div class="absolute bottom-4 right-4 bg-black/60 text-white text-[10px] px-2 py-1 rounded uppercase font-bold z-10">หลัง</div>
+</div>
+<div class="p-6">
+<h3 class="text-headline-md font-bold text-on-surface mb-2">ล้างทำความสะอาดท่อระบายน้ำชุมชน</h3>
+<div class="flex items-center gap-2 text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="text-label-md">หมู่บ้านสุขสันต์ เขตบางนา</span>
+</div>
+<p class="text-body-md text-on-surface-variant line-clamp-2 mb-4">ดำเนินการกำจัดขยะอุดตันและฉีดล้างท่อระบายน้ำเพื่อป้องกันน้ำท่วมขังและแหล่งเพาะพันธุ์ยุงลาย</p>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary text-[12px] font-bold">สม</div>
+<span class="text-label-md font-bold text-on-surface">น.ส. สมใจ ใฝ่ดี</span>
+</div>
+<button class="text-primary font-bold text-label-md hover:underline">ดูรายละเอียด</button>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-shadow group">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant text-[12px] px-3 py-1 rounded-full font-bold">ดำเนินการเสร็จสิ้น</span>
+<span class="text-label-md text-on-surface-variant">10 ก.พ. 2567</span>
+</div>
+<div class="relative cursor-pointer aspect-square bg-surface-container-highest overflow-hidden">
+<img alt="Before" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnKnewnXoaAqgNqERnmKP67uQQ5QUZBD7VKU9mkmofqaYLYcRUuNIFfzYPsw41QvCt-YyDBcxYNR7I_X4wlQlj2YFA-ln-S0l4lrkGtk6jSSgdoryY8w0uEej5fxvuRfc5OI83piB3jH3rUhpZeTiaC-CuHH2i-3aNPEzrKrljKVVz_WeGYFQC-bAKI_Uh-PwFfqBJk1YykBKH7vfFGf9vIACemnhfs9Pm9iHPQbkts3_FbtaA87oBplzX7BacJ41bWvHlIqqfLA"/>
+<div class="absolute inset-0 w-[50%] overflow-hidden border-r border-white/50">
+<img alt="After" class="absolute inset-0 w-[200%] h-full object-cover grayscale-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV8L78UEDWl_GE2n0-gZwkLbbQ7O3rMeISo63lrkPZKVqBsdQAlAdYIr8oHCm3On-6StwQ8wJaGhJPjS_im3kQLOyDMgBTFVt2hIkvdxMZgRw5oE7tbYfp9S2y-6unwSVVqd6LMjanBhZqjh-s-4dRR-jQXO9RDHsid9ZxA471yGCmsD4HLLwlvWXvNtthyv0Vafn2CxwdmjYwPPblrBMU5t4i0rzt68TlFLQv_YnSZAGJ2zsb6dfQa12nNay_HVUUjfEPMEqNbw" style="max-width: none;"/>
+</div>
+<div class="absolute bottom-4 left-4 bg-black/60 text-white text-[10px] px-2 py-1 rounded uppercase font-bold z-10">ก่อน</div>
+<div class="absolute bottom-4 right-4 bg-black/60 text-white text-[10px] px-2 py-1 rounded uppercase font-bold z-10">หลัง</div>
+</div>
+<div class="p-6">
+<h3 class="text-headline-md font-bold text-on-surface mb-2">ตรวจสารปนเปื้อนในตลาดสดประจำสัปดาห์</h3>
+<div class="flex items-center gap-2 text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="text-label-md">ตลาดสดมิตรภาพ</span>
+</div>
+<p class="text-body-md text-on-surface-variant line-clamp-2 mb-4">สุ่มตรวจสารบอแรกซ์และฟอร์มาลีนในเนื้อสัตว์และผักสด พร้อมให้คำแนะนำแก่พ่อค้าแม่ค้า</p>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container text-[12px] font-bold">ปว</div>
+<span class="text-label-md font-bold text-on-surface">นาย ปวริศร์ วิชาการ</span>
+</div>
+<button class="text-primary font-bold text-label-md hover:underline">ดูรายละเอียด</button>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-shadow group">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant text-[12px] px-3 py-1 rounded-full font-bold">ดำเนินการเสร็จสิ้น</span>
+<span class="text-label-md text-on-surface-variant">08 ก.พ. 2567</span>
+</div>
+<div class="relative cursor-pointer aspect-square bg-surface-container-highest overflow-hidden">
+<img alt="Before" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZSOKMh203Bj0j3YQLsLv1NzUi61i_3cY7yICwf4NMCAcj4XBWzXB5ZFfnH93wPVFTour0tLqwC1LulsZ6GTUXH2B7oE8qZ65iuXJ05Atjxz1MatgGIE0gMDC-ukwcLUN8yp0_YdPdM26nuUFDeg-i-pDG-FYj2CwOAI50iV7-to9Nnpj_pCk9PA8AnzYa9NA44b8_lbO52cGCIIb1PD9dhHJ-r2EwN_Phfr_55jR5Izth--E5KdqePxq2XSx0jrpfkGnLl0bMEA"/>
+<div class="absolute inset-0 w-[50%] overflow-hidden border-r border-white/50">
+<img alt="After" class="absolute inset-0 w-[200%] h-full object-cover grayscale-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB03Q2pZ-dx2jfuyur-pEIXni14nX9GYrf0pQhDRiUyjClqJvNDtDhCFeE390HEyhBV1W2ndXmMKpsG9-jxLd6L1AGK4olo6z1l3nvZkdwWit5x2VRZdsoayjdLZ0CM--id5BL365GIqV8AUZBArSUQwuBf_Y8UTXYFbmcVIThPuTp8Rxe6p9Lbt2AWF9M3U6zQUqwtJKpLUeI4kjDcuR2MC_ECDpt2sBt9jYyIQT9hSUCShB3KLsEZPh-WTrPtT87WBdELJvSptA" style="max-width: none;"/>
+</div>
+<div class="absolute bottom-4 left-4 bg-black/60 text-white text-[10px] px-2 py-1 rounded uppercase font-bold z-10">ก่อน</div>
+<div class="absolute bottom-4 right-4 bg-black/60 text-white text-[10px] px-2 py-1 rounded uppercase font-bold z-10">หลัง</div>
+</div>
+<div class="p-6">
+<h3 class="text-headline-md font-bold text-on-surface mb-2">พ่นหมอกควันกำจัดยุงลายเชิงรุก</h3>
+<div class="flex items-center gap-2 text-on-surface-variant mb-4">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="text-label-md">แขวงดอกไม้ ประเวศ</span>
+</div>
+<p class="text-body-md text-on-surface-variant line-clamp-2 mb-4">ลงพื้นที่ฉีดพ่นหมอกควันและใส่ทรายอะเบทในแหล่งน้ำขังหลังพบรายงานผู้ป่วยไข้เลือดออก</p>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary text-[12px] font-bold">วร</div>
+<span class="text-label-md font-bold text-on-surface">นาย วรพจน์ กองงาน</span>
+</div>
+<button class="text-primary font-bold text-label-md hover:underline">ดูรายละเอียด</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-stack-lg flex justify-center items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant hover:bg-surface-container-low transition-colors text-on-surface">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-primary text-on-primary font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors font-medium text-on-surface">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors font-medium text-on-surface">3</button>
+<span class="px-2 text-on-surface-variant">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors font-medium text-on-surface">12</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full border border-outline-variant hover:bg-surface-container-low transition-colors text-on-surface">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest border-t border-outline-variant">
+<div class="w-full py-stack-lg px-margin-mobile md:px-gutter flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto gap-4">
+<div class="flex flex-col items-center md:items-start text-center md:text-left">
+<p class="text-label-md font-bold text-on-surface mb-2">Public Health Department</p>
+<p class="text-label-md text-on-surface-variant">© 2024 Public Health Department. All rights reserved. Official Government System.</p>
+</div>
+<div class="flex gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer text-label-md" href="#">Contact Us</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer text-label-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer text-label-md" href="#">Accessibility</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer text-label-md" href="#">Data Portal</a>
+</div>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-surface border-t border-outline-variant shadow-lg rounded-t-xl">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 cursor-pointer tap-highlight-transparent">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 cursor-pointer tap-highlight-transparent">
+<span class="material-symbols-outlined">event</span>
+<span class="text-[10px] font-bold">Plan</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary rounded-full px-6 py-1 cursor-pointer tap-highlight-transparent">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">visibility</span>
+<span class="text-[10px] font-bold">Archive</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 cursor-pointer tap-highlight-transparent">
+<span class="material-symbols-outlined">lock</span>
+<span class="text-[10px] font-bold">Staff</span>
+</div>
+</nav>
+<script>
+    // Interaction for Before/After Slider
+    document.querySelectorAll('.aspect-square').forEach(container => {
+        container.addEventListener('mousemove', e => {
+            const rect = container.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
+            const clipDiv = container.querySelector('div:first-of-type');
+            if (clipDiv) {
+                clipDiv.style.width = `${percentage}%`;
+            }
+        });
+
+        container.addEventListener('mouseleave', () => {
+            const clipDiv = container.querySelector('div:first-of-type');
+            if (clipDiv) {
+                clipDiv.style.transition = 'width 0.3s ease-out';
+                clipDiv.style.width = '50%';
+                setTimeout(() => { clipDiv.style.transition = 'none'; }, 300);
+            }
+        });
+    });
+</script>
+</body></html>
+
+<!-- แผนการปฏิบัติงาน - ระบบติดตามงานสาธารณสุข (Nature Theme) -->
+<!DOCTYPE html>
+
+<html lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Public Health Accountability - แผนการดำเนินงาน</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-bright": "#f2fbfe",
+                "on-secondary-fixed": "#00201e",
+                "error": "#ba1a1a",
+                "on-surface": "#141d1f",
+                "secondary-container": "#a9ece5",
+                "secondary-fixed-dim": "#90d3cb",
+                "error-container": "#ffdad6",
+                "surface": "#f2fbfe",
+                "inverse-on-surface": "#e9f2f5",
+                "tertiary-fixed-dim": "#95d4b3",
+                "tertiary": "#14553b",
+                "surface-variant": "#dbe4e7",
+                "primary-container": "#006d77",
+                "primary-fixed-dim": "#82d3de",
+                "on-primary": "#ffffff",
+                "tertiary-container": "#306d52",
+                "background": "#f2fbfe",
+                "on-secondary-container": "#286d67",
+                "on-secondary": "#ffffff",
+                "surface-dim": "#d2dcde",
+                "on-tertiary": "#ffffff",
+                "inverse-primary": "#82d3de",
+                "on-error": "#ffffff",
+                "on-background": "#141d1f",
+                "primary-fixed": "#9ff0fb",
+                "outline": "#6f797a",
+                "surface-container-low": "#ecf5f8",
+                "surface-container-high": "#e1eaed",
+                "primary": "#00535b",
+                "tertiary-fixed": "#b1f0ce",
+                "surface-tint": "#006972",
+                "on-primary-fixed": "#001f23",
+                "on-tertiary-fixed-variant": "#0e5138",
+                "on-primary-container": "#9becf7",
+                "surface-container-highest": "#dbe4e7",
+                "on-secondary-fixed-variant": "#00504b",
+                "on-tertiary-container": "#adecca",
+                "surface-container": "#e6eff2",
+                "on-error-container": "#93000a",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-fixed": "#002114",
+                "on-surface-variant": "#3e494a",
+                "outline-variant": "#bec8ca",
+                "on-primary-fixed-variant": "#004f56",
+                "secondary": "#236863",
+                "inverse-surface": "#293234",
+                "secondary-fixed": "#acefe7"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "base": "8px",
+                "sm": "12px",
+                "margin-mobile": "16px",
+                "xs": "4px",
+                "md": "24px",
+                "gutter": "24px",
+                "xl": "80px",
+                "lg": "48px",
+                "container-max": "1200px"
+            },
+            "fontFamily": {
+                "headline-lg": ["Public Sans"],
+                "display-lg": ["Public Sans"],
+                "body-md": ["Atkinson Hyperlegible Next"],
+                "label-md": ["Public Sans"],
+                "body-lg": ["Atkinson Hyperlegible Next"],
+                "headline-md": ["Public Sans"],
+                "headline-lg-mobile": ["Public Sans"]
+            },
+            "fontSize": {
+                "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Atkinson Hyperlegible Next', sans-serif; }
+        h1, h2, h3, h4, nav, button, label { font-family: 'Public Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-background">
+<!-- TopAppBar -->
+<header class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-on-surface-variant top-0 z-40 sticky">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-gutter max-w-container-max mx-auto h-16">
+<div class="text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Public Health Accountability</div>
+<nav class="hidden md:flex gap-6">
+<a class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary transition-colors duration-200 cursor-pointer text-label-md" href="#">Dashboard</a>
+<a class="text-primary dark:text-primary-fixed-dim border-b-2 border-primary pb-1 font-bold text-label-md" href="#">Planning</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary transition-colors duration-200 cursor-pointer text-label-md" href="#">Archive</a>
+<a class="text-on-surface-variant dark:text-surface-variant font-medium hover:text-primary transition-colors duration-200 cursor-pointer text-label-md" href="#">Staff Portal</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer text-on-surface-variant hover:text-primary transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined cursor-pointer text-on-surface-variant hover:text-primary transition-colors" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-gutter py-md md:py-lg flex flex-col gap-md">
+<!-- Hero Section / Title -->
+<section class="flex flex-col gap-xs">
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-bold text-on-surface">แผนการดำเนินงานสาธารณสุข</h1>
+<p class="text-body-lg text-on-surface-variant">ตรวจสอบตารางเวลาการฉีดพ่นยากันยุง การตรวจสุขภาพ และกิจกรรมสาธารณสุขอื่นๆ ในพื้นที่ของคุณ</p>
+</section>
+<!-- Search & Filter Bar -->
+<section class="bg-surface-container-low p-4 rounded-xl flex flex-wrap gap-4 items-end border border-outline-variant shadow-sm">
+<div class="flex-1 min-w-[240px] flex flex-col gap-1">
+<label class="text-label-md text-on-surface-variant">ค้นหาพื้นที่หรือกิจกรรม</label>
+<div class="relative">
+<input class="w-full h-10 pl-10 rounded-lg border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary bg-surface-container-lowest text-body-md" placeholder="เช่น เขตพญาไท หรือ พ่นยุง" type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2 text-on-surface-variant" data-icon="search">search</span>
+</div>
+</div>
+<div class="w-48 flex flex-col gap-1">
+<label class="text-label-md text-on-surface-variant">ประเภทกิจกรรม</label>
+<select class="w-full h-10 rounded-lg border-outline-variant bg-surface-container-lowest text-body-md focus:border-primary focus:ring-primary">
+<option>ทั้งหมด</option>
+<option>พ่นยากำจัดยุง</option>
+<option>ตรวจสุขภาพเคลื่อนที่</option>
+<option>ฉีดวัคซีนสัตว์เลี้ยง</option>
+</select>
+</div>
+<button class="bg-primary text-on-primary px-6 h-10 rounded-lg font-bold text-label-md hover:opacity-90 transition-opacity">ค้นหา</button>
+<button class="text-primary font-bold text-label-md px-4 h-10 hover:underline">ล้างตัวกรอง</button>
+</section>
+<!-- Bento Grid Layout for Calendar and Upcoming List -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Calendar View (8 Columns) -->
+<section class="lg:col-span-8 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="calendar_month">calendar_month</span>
+                    พฤศจิกายน 2567
+                </h2>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span></button>
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span></button>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-px bg-outline-variant border border-outline-variant rounded-lg overflow-hidden">
+<!-- Day Headers -->
+<div class="bg-surface-container-low p-3 text-center text-label-md text-on-surface-variant">อา</div>
+<div class="bg-surface-container-low p-3 text-center text-label-md text-on-surface-variant">จ</div>
+<div class="bg-surface-container-low p-3 text-center text-label-md text-on-surface-variant">อ</div>
+<div class="bg-surface-container-low p-3 text-center text-label-md text-on-surface-variant">พ</div>
+<div class="bg-surface-container-low p-3 text-center text-label-md text-on-surface-variant">พฤ</div>
+<div class="bg-surface-container-low p-3 text-center text-label-md text-on-surface-variant">ศ</div>
+<div class="bg-surface-container-low p-3 text-center text-label-md text-on-surface-variant">ส</div>
+<!-- Row 1 -->
+<div class="bg-surface-bright p-4 h-24 opacity-40"></div>
+<div class="bg-surface-bright p-4 h-24 opacity-40"></div>
+<div class="bg-surface-bright p-4 h-24 opacity-40"></div>
+<div class="bg-surface-bright p-4 h-24 opacity-40"></div>
+<div class="bg-surface-container-lowest p-4 h-24 text-on-surface">1</div>
+<div class="bg-surface-container-lowest p-4 h-24 relative text-on-surface">2
+                    <div class="mt-1 px-1 bg-primary text-on-primary text-[10px] rounded leading-tight truncate">พ่นยุง (พญาไท)</div>
+</div>
+<div class="bg-surface-container-lowest p-4 h-24 text-on-surface">3</div>
+<!-- Row 2 -->
+<div class="bg-surface-container-lowest p-4 h-24 text-on-surface">4</div>
+<div class="bg-surface-container-lowest p-4 h-24 relative text-on-surface">5
+                    <div class="mt-1 px-1 border border-primary text-primary text-[10px] rounded font-bold leading-tight truncate">ตรวจสุขภาพ</div>
+</div>
+<div class="bg-surface-container-lowest p-4 h-24 text-on-surface">6</div>
+<div class="bg-surface-container-lowest p-4 h-24 text-on-surface">7</div>
+<div class="bg-surface-container-lowest p-4 h-24 text-on-surface">8</div>
+<div class="bg-surface-container-lowest p-4 h-24 text-on-surface">9</div>
+<div class="bg-surface-container-lowest p-4 h-24 text-on-surface">10</div>
+<!-- Row 3 -->
+<div class="bg-surface-container-lowest p-4 h-24 text-on-surface">11</div>
+<div class="bg-surface-container-high p-4 h-24 font-bold border-2 border-primary text-primary">12
+                    <div class="mt-1 px-1 bg-primary text-on-primary text-[10px] rounded leading-tight truncate">วันนี้</div>
+</div>
+<div class="bg-surface-container-lowest p-4 h-24 text-on-surface">13</div>
+<div class="bg-surface-container-lowest p-4 h-24 text-on-surface">14</div>
+<div class="bg-surface-container-lowest p-4 h-24 text-on-surface">15</div>
+<div class="bg-surface-container-lowest p-4 h-24 relative text-on-surface">16
+                    <div class="mt-1 px-1 border border-primary text-primary text-[10px] rounded font-bold leading-tight truncate">ฉีดวัคซีนสุนัข</div>
+</div>
+<div class="bg-surface-container-lowest p-4 h-24 text-on-surface">17</div>
+<!-- Padding Row -->
+<div class="bg-surface-container-lowest p-4 h-24 text-on-surface">18</div>
+<div class="bg-surface-container-lowest p-4 h-24 text-on-surface">19</div>
+<div class="bg-surface-container-lowest p-4 h-24 text-on-surface">20</div>
+<div class="bg-surface-container-lowest p-4 h-24 text-on-surface">21</div>
+<div class="bg-surface-container-lowest p-4 h-24 text-on-surface">22</div>
+<div class="bg-surface-container-lowest p-4 h-24 text-on-surface">23</div>
+<div class="bg-surface-container-lowest p-4 h-24 text-on-surface">24</div>
+</div>
+</section>
+<!-- Widgets (4 Columns) -->
+<aside class="lg:col-span-4 flex flex-col gap-6">
+<!-- Progress Gauge Widget -->
+<div class="bg-primary text-on-primary p-6 rounded-xl flex flex-col gap-4 shadow-md overflow-hidden relative">
+<div class="relative z-10">
+<h3 class="text-label-md font-bold opacity-80 uppercase tracking-wider">ความคืบหน้าไตรมาสนี้</h3>
+<div class="flex items-center gap-6 mt-2">
+<div class="w-20 h-20 rounded-full border-8 border-on-primary/20 flex items-center justify-center relative">
+<span class="text-headline-md font-bold">78%</span>
+<svg class="absolute -inset-2 w-24 h-24 -rotate-90">
+<circle class="text-on-primary" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="55" stroke-width="8"></circle>
+</svg>
+</div>
+<div>
+<p class="text-headline-md font-bold">156 / 200</p>
+<p class="text-label-md opacity-90">ภารกิจที่สำเร็จแล้ว</p>
+</div>
+</div>
+</div>
+<div class="absolute -right-8 -bottom-8 w-32 h-32 bg-on-primary/10 rounded-full blur-3xl"></div>
+</div>
+<!-- Recent Activities List -->
+<div class="bg-surface-container p-6 rounded-xl border border-outline-variant flex flex-col gap-4">
+<h3 class="text-label-md font-bold text-on-surface uppercase">อัปเดตล่าสุด</h3>
+<div class="flex flex-col gap-4">
+<div class="flex gap-4 items-start border-b border-outline-variant pb-4 last:border-0 last:pb-0">
+<div class="bg-tertiary-fixed text-tertiary p-2 rounded-lg"><span class="material-symbols-outlined" data-icon="check_circle">check_circle</span></div>
+<div class="flex flex-col">
+<span class="text-label-md font-bold text-on-surface">พ่นยากันยุงเสร็จสิ้น</span>
+<span class="text-label-md text-on-surface-variant">หมู่บ้านพฤกษา 3, เขตบางนา</span>
+<span class="text-[10px] text-on-surface-variant mt-1">2 ชม. ที่ผ่านมา</span>
+</div>
+</div>
+<div class="flex gap-4 items-start border-b border-outline-variant pb-4 last:border-0 last:pb-0">
+<div class="bg-secondary-container text-on-secondary-container p-2 rounded-lg"><span class="material-symbols-outlined" data-icon="event">event</span></div>
+<div class="flex flex-col">
+<span class="text-label-md font-bold text-on-surface">เพิ่มแผนงานใหม่</span>
+<span class="text-label-md text-on-surface-variant">ตรวจสุขภาพชุมชน ประจำเดือนธันวาคม</span>
+<span class="text-[10px] text-on-surface-variant mt-1">5 ชม. ที่ผ่านมา</span>
+</div>
+</div>
+</div>
+<button class="text-primary text-label-md font-bold hover:underline flex items-center justify-center gap-1 mt-2">
+                    ดูทั้งหมด <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</aside>
+</div>
+<!-- Work Detail Cards (List View) -->
+<section class="flex flex-col gap-6">
+<h2 class="text-headline-md text-on-surface border-l-4 border-primary pl-4">รายการแผนงานที่กำลังจะเกิดขึ้น</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-all group">
+<div class="h-48 relative">
+<img alt="พ่นยากำจัดลูกน้ำยุงลาย" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A professional team of public health workers wearing protective white suits and respirators preparing their specialized mosquito fogging equipment. The setting is a clean government facility with bright, cool fluorescent lighting and a clinical atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiqyoCugaOvepyXBEINEMxtOUCQYuCPdmnFDfMyCGz6bQFW1bPU9JYT7FTymqqNcQNcLi1Kf42hu4bkXEsfbkq3U3L6-LSsIle2ZFrI1CxSXDytjy6E8YOwRwqcuOWjA8pqKR2l2vcKRiieF1s1GQ6Q9M8TQSgm6Pjz58PIS5L5qhZlf24d3iRGojOKa3NVHDCw8726v6soO9E38lCA9-e6NYQJDbLyZE957siOQP9LY_b8u4weDl3s4zL7yhmO_8N6rB3TjHeuQ"/>
+<div class="absolute top-4 left-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-label-md font-bold shadow-sm">Planning</div>
+</div>
+<div class="p-6 flex flex-col gap-3">
+<h3 class="text-headline-md text-on-surface">พ่นยากำจัดลูกน้ำยุงลาย</h3>
+<p class="text-body-md text-on-surface-variant line-clamp-2">ปฏิบัติการป้องกันไข้เลือดออกครอบคลุมพื้นที่ชุมชนหนาแน่น เพื่อลดความเสี่ยงในช่วงฤดูฝน</p>
+<div class="flex flex-col gap-2 mt-2 pt-4 border-t border-outline-variant">
+<div class="flex items-center gap-2 text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary" data-icon="calendar_today">calendar_today</span>
+                            15 พฤศจิกายน 2567 | 09:00 - 12:00
+                        </div>
+<div class="flex items-center gap-2 text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span>
+                            ชุมชนวัดพระยาไกร, เขตบางคอแหลม
+                        </div>
+<div class="flex items-center gap-2 text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+                            เจ้าหน้าที่: นายสมชาย มั่นใจ
+                        </div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-all group">
+<div class="h-48 relative">
+<img alt="หน่วยตรวจสุขภาพเคลื่อนที่" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A mobile health clinic station set up in a modern community hall with clean white tables and organized medical equipment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwcoHlny7SSW71giTONE_oi3CFwBvEeuci3adoHQ0yUx-h_Zo3wXpJ5DPLMwr48dTGjaUoCblSNdQZqHXHclZ_kkxN-igx8qogHJ785dELUhnR9-conKMBv87VVoivoBsvAZ6TcGF1KD9TtusrpiO6u_fR-aYvcgsn4lxDUn9vSMQgm5t5tHzIUPtQY6tyezWqhFHlkCzlyH5hWyoy-zyej0oysz95y6PrxkmU9-v1otIOynz26SYLwV-0toDojU0JZwkNO_EjpQ"/>
+<div class="absolute top-4 left-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-label-md font-bold shadow-sm">Planning</div>
+</div>
+<div class="p-6 flex flex-col gap-3">
+<h3 class="text-headline-md text-on-surface">หน่วยตรวจสุขภาพเคลื่อนที่</h3>
+<p class="text-body-md text-on-surface-variant line-clamp-2">บริการเจาะเลือด ตรวจความดัน และให้คำปรึกษาด้านสุขภาพเบื้องต้นสำหรับผู้สูงอายุ</p>
+<div class="flex flex-col gap-2 mt-2 pt-4 border-t border-outline-variant">
+<div class="flex items-center gap-2 text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary" data-icon="calendar_today">calendar_today</span>
+                            20 พฤศจิกายน 2567 | 08:30 - 15:30
+                        </div>
+<div class="flex items-center gap-2 text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span>
+                            สวนลุมพินี (ลานตะวันยิ้ม)
+                        </div>
+<div class="flex items-center gap-2 text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+                            เจ้าหน้าที่: ทีมพยาบาลเทคนิค 4
+                        </div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-lg transition-all group">
+<div class="h-48 relative">
+<img alt="ฉีดวัคซีนป้องกันโรคพิษสุนัขบ้า" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A clean, organized public space where a pet vaccination drive is taking place under a bright outdoor canopy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClH6PJENB2Oje1j08dGrvafDixat1Q6Cg6d_4Omoovz_qTI_qQ8F1oioZPcoj88Z4xBJ2vLeITAVr6U-eo55SpeRZHkI3youQL9NC2Hkyn3b3StZ6iTEsXLMCNHER5eP7Q6-NG6kXfrP8ZuzPHXijI6aULaGNStlD7OS0U_IBki6w97jfe0IzA4zsrqJRBO3MkXVHazAV5gqu_Bn7-A66ev0mpFVnMDJptYz6WMySlPP9HYEa4misVBsIpBM_2pQy-QGu3xxeWKg"/>
+<div class="absolute top-4 left-4 bg-secondary text-on-secondary px-3 py-1 rounded-full text-label-md font-bold shadow-sm">Planning</div>
+</div>
+<div class="p-6 flex flex-col gap-3">
+<h3 class="text-headline-md text-on-surface">ฉีดวัคซีนโรคพิษสุนัขบ้า</h3>
+<p class="text-body-md text-on-surface-variant line-clamp-2">โครงการฉีดวัคซีนฟรีสำหรับสุนัขและแมวในเขตพื้นที่ เพื่อควบคุมการแพร่ระบาดของโรค</p>
+<div class="flex flex-col gap-2 mt-2 pt-4 border-t border-outline-variant">
+<div class="flex items-center gap-2 text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary" data-icon="calendar_today">calendar_today</span>
+                            25 พฤศจิกายน 2567 | 10:00 - 16:00
+                        </div>
+<div class="flex items-center gap-2 text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span>
+                            สำนักงานเขตดินแดง
+                        </div>
+<div class="flex items-center gap-2 text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+                            เจ้าหน้าที่: สัตวแพทย์ประจำเขต
+                        </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Timeline Section -->
+<section class="bg-surface-container-low p-8 rounded-xl border border-outline-variant">
+<h2 class="text-headline-md text-on-surface mb-8">ไทม์ไลน์โครงการหลัก</h2>
+<div class="relative flex flex-col gap-8 ml-4">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-outline-variant"></div>
+<div class="relative pl-10">
+<div class="absolute left-[-5px] top-2 w-3 h-3 rounded-full bg-primary ring-4 ring-primary-container/30"></div>
+<div class="flex flex-col">
+<span class="text-label-md font-bold text-primary">พฤศจิกายน 2567</span>
+<h4 class="text-body-lg font-bold text-on-surface">แคมเปญกวาดล้างยุงลายรอบที่ 4</h4>
+<p class="text-body-md text-on-surface-variant">ปูพรมฉีดพ่นยาทั้ง 50 เขตทั่วกรุงเทพมหานคร</p>
+</div>
+</div>
+<div class="relative pl-10">
+<div class="absolute left-[-5px] top-2 w-3 h-3 rounded-full bg-outline-variant"></div>
+<div class="flex flex-col">
+<span class="text-label-md font-bold text-on-surface-variant">ธันวาคม 2567</span>
+<h4 class="text-body-lg font-bold text-on-surface">สัปดาห์ตรวจสุขภาพแห่งชาติ</h4>
+<p class="text-body-md text-on-surface-variant">เปิดศูนย์บริการพิเศษตามสถานีรถไฟฟ้าและห้างสรรพสินค้า</p>
+</div>
+</div>
+<div class="relative pl-10">
+<div class="absolute left-[-5px] top-2 w-3 h-3 rounded-full bg-outline-variant"></div>
+<div class="flex flex-col">
+<span class="text-label-md font-bold text-on-surface-variant">มกราคม 2568</span>
+<h4 class="text-body-lg font-bold text-on-surface">โครงการโรงเรียนสุขภาพดี</h4>
+<p class="text-body-md text-on-surface-variant">ตรวจสอบสุขอนามัยในโรงเรียนสังกัด กทม. ทั้งหมด</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant mt-12">
+<div class="w-full py-md px-margin-mobile md:px-gutter flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto gap-4">
+<div class="flex flex-col items-center md:items-start gap-1">
+<div class="text-label-md font-bold text-on-surface dark:text-inverse-on-surface">Public Health Department</div>
+<p class="text-label-md text-on-surface-variant text-center md:text-left">© 2024 Public Health Department. All rights reserved. Official Government System.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-on-surface-variant text-label-md hover:text-primary transition-colors" href="#">Contact Us</a>
+<a class="text-on-surface-variant text-label-md hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant text-label-md hover:text-primary transition-colors" href="#">Accessibility</a>
+<a class="text-on-surface-variant text-label-md hover:text-primary transition-colors" href="#">Data Portal</a>
+</div>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 border-t border-outline-variant bg-surface-container-lowest shadow-lg">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1 shadow-sm">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+<span class="text-[10px] font-bold">Plan</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+<span class="text-[10px] font-bold">Archive</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+<span class="text-[10px] font-bold">Staff</span>
+</div>
+</nav>
+<script>
+    // Simple Interaction for Calendar Item
+    document.querySelectorAll('.bg-surface-container-lowest.p-4.h-24').forEach(cell => {
+        cell.addEventListener('click', () => {
+            if (cell.textContent.trim().length > 0) {
+                cell.classList.toggle('ring-2');
+                cell.classList.toggle('ring-primary');
+                cell.classList.toggle('z-10');
+            }
+        });
+    });
+</script>
+</body></html>
+
+<!-- ระบบเจ้าหน้าที่ - ระบบติดตามงานสาธารณสุข (Nature Theme) -->
+<!DOCTYPE html>
+
+<html class="light" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<title>Staff Portal | Public Health Accountability</title>
+<style>
+        body { font-family: 'Atkinson Hyperlegible Next', sans-serif; }
+        h1, h2, h3, h4, .font-headline { font-family: 'Public Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .image-preview-container {
+            aspect-ratio: 1 / 1;
+            background-size: cover;
+            background-position: center;
+        }
+        /* Custom scrollbar for professional density */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #bec8ca; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex">
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "surface-bright": "#f2fbfe",
+                "on-secondary-fixed": "#00201e",
+                "error": "#ba1a1a",
+                "on-surface": "#141d1f",
+                "secondary-container": "#a9ece5",
+                "secondary-fixed-dim": "#90d3cb",
+                "error-container": "#ffdad6",
+                "surface": "#f2fbfe",
+                "inverse-on-surface": "#e9f2f5",
+                "tertiary-fixed-dim": "#95d4b3",
+                "tertiary": "#14553b",
+                "surface-variant": "#dbe4e7",
+                "primary-container": "#006d77",
+                "primary-fixed-dim": "#82d3de",
+                "on-primary": "#ffffff",
+                "tertiary-container": "#306d52",
+                "background": "#f2fbfe",
+                "on-secondary-container": "#286d67",
+                "on-secondary": "#ffffff",
+                "surface-dim": "#d2dcde",
+                "on-tertiary": "#ffffff",
+                "inverse-primary": "#82d3de",
+                "on-error": "#ffffff",
+                "on-background": "#141d1f",
+                "primary-fixed": "#9ff0fb",
+                "outline": "#6f797a",
+                "surface-container-low": "#ecf5f8",
+                "surface-container-high": "#e1eaed",
+                "primary": "#00535b",
+                "tertiary-fixed": "#b1f0ce",
+                "surface-tint": "#006972",
+                "on-primary-fixed": "#001f23",
+                "on-tertiary-fixed-variant": "#0e5138",
+                "on-primary-container": "#9becf7",
+                "surface-container-highest": "#dbe4e7",
+                "on-secondary-fixed-variant": "#00504b",
+                "on-tertiary-container": "#adecca",
+                "surface-container": "#e6eff2",
+                "on-error-container": "#93000a",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-fixed": "#002114",
+                "on-surface-variant": "#3e494a",
+                "outline-variant": "#bec8ca",
+                "on-primary-fixed-variant": "#004f56",
+                "secondary": "#236863",
+                "inverse-surface": "#293234",
+                "secondary-fixed": "#acefe7"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "base": "8px",
+                "sm": "12px",
+                "margin-mobile": "16px",
+                "xs": "4px",
+                "md": "24px",
+                "gutter": "24px",
+                "xl": "80px",
+                "lg": "48px",
+                "container-max": "1200px"
+        },
+        "fontFamily": {
+                "headline-lg": ["Public Sans"],
+                "display-lg": ["Public Sans"],
+                "body-md": ["Atkinson Hyperlegible Next"],
+                "label-md": ["Public Sans"],
+                "body-lg": ["Atkinson Hyperlegible Next"],
+                "headline-md": ["Public Sans"],
+                "headline-lg-mobile": ["Public Sans"]
+        },
+        "fontSize": {
+                "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}]
+        }
+      },
+    },
+  }
+</script>
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col py-6 gap-2 fixed left-0 top-0 h-screen w-[280px] bg-surface-container-low border-r border-outline-variant">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">health_and_safety</span>
+</div>
+<div>
+<h2 class="text-label-md font-bold text-on-surface">Health Dept.</h2>
+<p class="text-[11px] text-on-surface-variant uppercase tracking-wider">Staff Portal</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-full mx-2 px-4 py-3 flex items-center gap-3 transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-md font-label-md">Overview</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-full mx-2 px-4 py-3 flex items-center gap-3 transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="text-label-md font-label-md">Calendar</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-full mx-2 px-4 py-3 flex items-center gap-3 transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span class="text-label-md font-label-md">Reports</span>
+</a>
+<a class="bg-secondary-container text-on-secondary-container rounded-full mx-2 px-4 py-3 flex items-center gap-3 transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-md font-label-md">Admin Settings</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full bg-primary text-on-primary py-3 rounded-full font-label-md flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">add</span>
+            New Report
+        </button>
+<div class="mt-6 border-t border-outline-variant pt-4 space-y-1">
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-full px-4 py-3 flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="text-label-md font-label-md">Support</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high rounded-full px-4 py-3 flex items-center gap-3 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="text-label-md font-label-md">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 lg:ml-[280px] pb-24 lg:pb-0">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface border-b border-outline-variant h-16 flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop">
+<div class="flex items-center gap-4">
+<h1 class="text-headline-md font-bold text-primary">Public Health Accountability</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex bg-surface-container-high rounded-full px-4 py-2 items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-label-md w-48 text-on-surface" placeholder="Search records..." type="text"/>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors text-on-surface">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors text-on-surface">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<div class="max-w-container-max mx-auto p-margin-mobile md:p-margin-desktop">
+<!-- Page Header -->
+<div class="mb-lg flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<nav class="flex text-sm text-on-surface-variant mb-2">
+<span>Staff Portal</span>
+<span class="mx-2">/</span>
+<span class="text-primary font-semibold">รายงานและการวางแผน</span>
+</nav>
+<h2 class="text-headline-lg font-bold text-on-surface">จัดการข้อมูลโครงการ</h2>
+</div>
+<div class="flex gap-3">
+<button class="border border-outline px-6 py-2 rounded-lg text-label-md font-semibold text-on-surface hover:bg-surface-container-low transition-colors">
+                    ดาวน์โหลดรายงาน
+                </button>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-lg text-label-md font-semibold hover:opacity-90 transition-opacity">
+                    บันทึกฉบับร่าง
+                </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Form -->
+<div class="lg:col-span-7 space-y-gutter">
+<!-- Main Form Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+<h3 class="text-headline-md font-bold mb-6 border-b border-outline-variant pb-4 text-on-surface">แบบฟอร์มเพิ่มแผนงานและผลการดำเนินงาน</h3>
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-label-md font-bold text-on-surface-variant">ชื่อโครงการ / ภารกิจ</label>
+<input class="w-full border border-outline rounded-lg p-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all bg-surface-container-lowest text-on-surface" placeholder="ระบุชื่อโครงการหลัก" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-label-md font-bold text-on-surface-variant">หมวดหมู่</label>
+<select class="w-full border border-outline rounded-lg p-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all bg-surface-container-lowest text-on-surface">
+<option>สุขาภิบาลและสิ่งแวดล้อม</option>
+<option>ควบคุมโรคติดต่อ</option>
+<option>คุ้มครองผู้บริโภค</option>
+<option>ส่งเสริมสุขภาพ</option>
+</select>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-label-md font-bold text-on-surface-variant">รายละเอียดการดำเนินงาน</label>
+<textarea class="w-full border border-outline rounded-lg p-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all bg-surface-container-lowest text-on-surface" placeholder="อธิบายรายละเอียดความคืบหน้าหรือปัญหาที่พบ..." rows="4"></textarea>
+</div>
+<!-- Photo Upload Section -->
+<div class="space-y-4">
+<label class="text-label-md font-bold text-on-surface-variant block">ภาพประกอบการดำเนินงาน (ก่อน - หลัง)</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="relative group cursor-pointer border-2 border-dashed border-outline-variant rounded-xl overflow-hidden hover:border-primary transition-colors flex flex-col items-center justify-center p-8 bg-surface-container-low h-48">
+<span class="material-symbols-outlined text-4xl text-outline mb-2">add_a_photo</span>
+<p class="text-label-md text-on-surface-variant">อัปโหลดภาพก่อนดำเนินการ</p>
+<input class="absolute inset-0 opacity-0 cursor-pointer" type="file"/>
+</div>
+<div class="relative group cursor-pointer border-2 border-dashed border-outline-variant rounded-xl overflow-hidden hover:border-primary transition-colors flex flex-col items-center justify-center p-8 bg-surface-container-low h-48">
+<span class="material-symbols-outlined text-4xl text-outline mb-2">add_a_photo</span>
+<p class="text-label-md text-on-surface-variant">อัปโหลดภาพหลังดำเนินการ</p>
+<input class="absolute inset-0 opacity-0 cursor-pointer" type="file"/>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-label-md font-bold text-on-surface-variant">สถานะปัจจุบัน</label>
+<div class="flex gap-4 mt-2">
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="text-primary focus:ring-primary" name="status" type="radio"/>
+<span class="text-body-md text-on-surface">กำลังดำเนินการ</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="text-primary focus:ring-primary" name="status" type="radio"/>
+<span class="text-body-md text-on-surface">เสร็จสิ้นแล้ว</span>
+</label>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-label-md font-bold text-on-surface-variant">วันที่อัปเดตล่าสุด</label>
+<input class="w-full border border-outline rounded-lg p-3 focus:border-primary outline-none bg-surface-container-lowest text-on-surface" type="date"/>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-lg font-bold text-lg hover:bg-opacity-90 transition-all flex items-center justify-center gap-3" type="submit">
+<span class="material-symbols-outlined">send</span>
+                            ส่งรายงานข้อมูล
+                        </button>
+</form>
+</section>
+</div>
+<!-- Right Column: Context & Preview -->
+<div class="lg:col-span-5 space-y-gutter">
+<!-- Progress Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-label-md font-bold text-on-surface">ภาพรวมโครงการประจำไตรมาส</h3>
+<span class="text-label-sm font-bold bg-secondary-container text-on-secondary-container px-2 py-1 rounded">ไตรมาสที่ 3/2567</span>
+</div>
+<div class="flex items-center justify-center py-8">
+<div class="relative w-40 h-40">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-high" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary transition-all duration-1000 ease-out" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-dasharray="440" stroke-dashoffset="132" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-display-lg font-bold text-primary">70%</span>
+<span class="text-label-sm text-on-surface-variant">ดำเนินการเสร็จ</span>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center text-body-md text-on-surface">
+<span class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-primary"></div> เสร็จสิ้น</span>
+<span class="font-bold">42 รายการ</span>
+</div>
+<div class="flex justify-between items-center text-body-md text-on-surface">
+<span class="flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-surface-container-high"></div> อยู่ระหว่างแผน</span>
+<span class="font-bold">18 รายการ</span>
+</div>
+</div>
+</div>
+<!-- Work Detail Card Preview -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+<div class="bg-surface-container-high p-4 flex justify-between items-center">
+<h3 class="text-label-md font-bold text-on-surface">ตัวอย่างการแสดงผลสาธารณะ</h3>
+<span class="bg-tertiary text-on-tertiary text-[10px] font-bold px-2 py-1 rounded-full uppercase tracking-tighter">Completed</span>
+</div>
+<div class="grid grid-cols-2 border-b border-outline-variant">
+<div class="relative">
+<img alt="Before" class="w-full h-40 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhxaD9WDsRDwZmJTqY3HBbJGMvG2Wr8bYAU71CWhZXA2pIl9qO0Ex8HWDS_aG4Jsg247qkw2chwEJ1HD4loama4wveuxh3FCKTojvfFCswJOFF1ncsTHNUB401TTsoli6j9w9ikuGuJjdJaouE3JSBGwQzpNt0aAKb_sOo8fDj3uwlQk80P_7POfMz03NpRU3liTTpbHJYmPtJPUOlH4Jc-v3cdsxQ0hpsk_ZAnxwA580v3cUV-EvnLQaY2tZSavFsQlrLrtMhnw"/>
+<span class="absolute bottom-2 left-2 bg-black/50 text-white text-[10px] px-2 py-1 rounded">ก่อนดำเนินการ</span>
+</div>
+<div class="relative">
+<img alt="After" class="w-full h-40 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDy7sfPAVmgtdTrymjJSYv961ZOPtDxdvnQeTv9ZhoH_SrIzfISjXRc7uui8GznqNrN1VDFd_PQawnxmTRW2NXQ5kEOsifRUALZJi9qvOxDbmSL2g8Vgd-WWu2vpqVlhO8JdKxKqvdMyjKgY_03a007hgjam0sAo8pcS0B9LROhLCR-Nq0_YSDamfxT4uhIdwovCWmyxbGkIZmnVFMRcPvsY30IetsDodSspODP2H5_LZuPmKd1lKq4DA5DiyB0XJVciV0lridFQ"/>
+<span class="absolute bottom-2 left-2 bg-primary/80 text-white text-[10px] px-2 py-1 rounded">หลังดำเนินการ</span>
+</div>
+</div>
+<div class="p-4 space-y-3">
+<p class="text-label-md font-bold text-on-surface">ปรับปรุงสุขาภิบาล ตลาดสดเขตบางรัก</p>
+<div class="flex items-center gap-2 text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>เขตบางรัก, กรุงเทพมหานคร</span>
+</div>
+<div class="flex items-center gap-2 text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>12 สิงหาคม 2567</span>
+</div>
+<p class="text-body-md text-on-surface-variant line-clamp-2">ดำเนินการล้างทำความสะอาดตลาด ฉีดพ่นยาฆ่าเชื้อ และปรับปรุงระบบระบายน้ำเสียตามมาตรฐานสุขาภิบาลใหม่...</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full py-lg px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto bg-surface-container-highest border-t border-outline-variant mt-12">
+<div class="mb-4 md:mb-0">
+<p class="text-label-sm text-on-surface-variant">© 2024 Public Health Department. All rights reserved. Official Government System.</p>
+</div>
+<div class="flex gap-6">
+<a class="text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Us</a>
+<a class="text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Accessibility</a>
+<a class="text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Data Portal</a>
+</div>
+</footer>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 bg-surface border-t border-outline-variant shadow-lg rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 tap-highlight-transparent active:bg-surface-variant">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-sm">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 tap-highlight-transparent">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+<span class="text-label-sm">Plan</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 tap-highlight-transparent active:bg-surface-variant">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+<span class="text-label-sm">Archive</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 tap-highlight-transparent active:bg-surface-variant">
+<span class="material-symbols-outlined" data-icon="lock">lock</span>
+<span class="text-label-sm">Staff</span>
+</button>
+</nav>
+<script>
+    // Simple micro-interaction for form inputs
+    const inputs = document.querySelectorAll('input, select, textarea');
+    inputs.forEach(input => {
+        input.addEventListener('focus', () => {
+            input.parentElement.querySelector('label')?.classList.add('text-primary');
+        });
+        input.addEventListener('blur', () => {
+            input.parentElement.querySelector('label')?.classList.remove('text-primary');
+        });
+    });
+
+    // Toggle Active State for Sidebar
+    const navLinks = document.querySelectorAll('aside nav a');
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            navLinks.forEach(l => {
+                l.classList.remove('bg-secondary-container', 'text-on-secondary-container');
+                l.classList.add('text-on-surface-variant');
+            });
+            link.classList.add('bg-secondary-container', 'text-on-secondary-container');
+            link.classList.remove('text-on-surface-variant');
+        });
+    });
+</script>
+</body></html>
